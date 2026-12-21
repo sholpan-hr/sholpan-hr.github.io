@@ -1,0 +1,6 @@
+dist/
+preview/
+sholpan-site-preview.html
+__MACOSX/
+.DS_Store
+__pycache__/

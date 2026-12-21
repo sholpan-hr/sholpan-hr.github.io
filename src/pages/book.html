@@ -1,0 +1,74 @@
+<!--{"title":"Запись на консультацию — Шолпан Баймульдинова","description":"Запишитесь на HR-консультацию: опишите задачу, выберите услугу и удобный канал связи — Telegram, e-mail или Instagram."}-->
+<section class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Навигационная цепочка"><a href="{{href:home}}">Главная</a><span>Запись на консультацию</span></nav>
+    <div class="ph-grid">
+      <div data-rise><span class="pill">Первый шаг</span><h1>Обсудим вашу задачу</h1></div>
+      <div class="side" data-rise style="--d:.08s"><p class="lead">Кратко опишите вопрос, чтобы определить подходящий формат консультации. Условия сотрудничества согласуем до начала работы.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tight" style="padding-top:0" aria-label="Форма записи">
+  <div class="wrap book-grid">
+    <form class="form" id="req" novalidate>
+      <h2>Запрос на консультацию</h2>
+      <div class="fields">
+        <div class="field">
+          <label for="f-name">Ваше имя</label>
+          <input id="f-name" name="name" autocomplete="name" required placeholder="Как к вам обращаться">
+        </div>
+        <div class="field">
+          <label for="f-topic">Направление</label>
+          <select id="f-topic" name="topic"></select>
+        </div>
+        <div class="field full" id="f-service-wrap">
+          <label for="f-service">Выбранная услуга или продукт</label>
+          <select id="f-service" name="service"></select>
+          <span class="hint">Подставляется автоматически, если вы перешли из каталога. Можно оставить «Помогите выбрать».</span>
+        </div>
+        <div class="field full">
+          <label for="f-msg">Краткое описание задачи</label>
+          <textarea id="f-msg" name="message" placeholder="Что вы хотели бы обсудить? Не указывайте чувствительные данные в первом запросе."></textarea>
+        </div>
+        <fieldset class="field full">
+          <legend>Предпочтительный способ связи</legend>
+          <div class="radios">
+            <label><input type="radio" name="channel" id="ch-tg" value="tg" checked><span>Telegram</span></label>
+            <label><input type="radio" name="channel" id="ch-mail" value="mail"><span>E-mail</span></label>
+            <label><input type="radio" name="channel" id="ch-ig" value="ig"><span>Instagram Direct</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="form-foot">
+        <button class="btn" type="submit">Подготовить сообщение {{icon:arr}}</button>
+        <p class="fine">Сайт сформирует текст сообщения для отправки через выбранный канал. Данные не отправляются автоматически.</p>
+      </div>
+      <div class="result" id="result" hidden tabindex="-1">
+        <div class="st">{{icon:info}}<p id="result-st"><b>Сообщение подготовлено, но ещё не отправлено.</b> Проверьте текст и отправьте его через выбранный канал.</p></div>
+        <label class="sr" for="draft">Текст сообщения</label>
+        <textarea id="draft" readonly></textarea>
+        <div class="actions" id="send-actions"></div>
+        <p class="copy-state" id="copy-state" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+    <aside class="book-side" aria-label="Другие способы связи">
+      <p>Предпочитаете написать сами? Все контакты — на отдельной странице.</p>
+      <a class="link" href="{{href:contact}}">Контакты {{icon:arr}}</a>
+    </aside>
+  </div>
+</section>
+
+<section class="band tint" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq">
+    <div data-reveal><span class="pill">FAQ</span><h2 id="faq-title" style="margin-top:20px">Частые вопросы</h2></div>
+    <div>
+      <details><summary>Кому подойдут консультации?<i aria-hidden="true"></i></summary><p>Руководителям, собственникам бизнеса, HR-специалистам и работникам, которым необходима профессиональная оценка ситуации.</p></details>
+      <details><summary>Как проходит работа?<i aria-hidden="true"></i></summary><p>Сначала мы уточняем задачу, затем согласуем формат, стоимость и сроки. При необходимости заранее изучаю материалы.</p></details>
+      <details><summary>Можно ли обсудить конфиденциальный вопрос?<i aria-hidden="true"></i></summary><p>Да. Условия конфиденциальности можно согласовать до передачи документов. Не включайте чувствительные данные в первый запрос.</p></details>
+      <details><summary>Это юридическое представительство?<i aria-hidden="true"></i></summary><p>Нет. Консультации носят экспертный и информационно-практический характер. При необходимости специализированного юридического заключения или представительства следует обратиться к соответствующему специалисту.</p></details>
+      <details><summary>Как приобрести цифровой продукт?<i aria-hidden="true"></i></summary><p>Комплекты пока готовятся к запуску. Вы можете оставить заявку на интересующую тему; после выпуска отдельно согласуем условия покупки и способ получения. Оплата на этом сайте пока не подключена.</p></details>
+    </div>
+  </div>
+</section>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
